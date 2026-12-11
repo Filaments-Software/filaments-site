@@ -119,10 +119,10 @@ export default function AboutPage() {
               something greater than any single experience.
             </p>
             <p className="mb-4 text-gray-300">
-              The motto, &quot;Don&apos;t copy; Iterate,&quot; embodies our
+              Our motto embodies Filaments&apos;
               approach to game development. We believe in learning from what
               works, then evolving those ideas into something fresh and
-              distinctly our own.
+              distinctly our own, thus...
             </p>
             <p className="mx-auto max-w-3xl text-center text-2xl font-bold text-blue-300">
               &quot;Don&apos;t copy; Iterate&quot;
@@ -303,7 +303,7 @@ export default function AboutPage() {
                   role: "Join discord and reach out!",
                   image: "/images/addperson.png",
                   bio: "Always on the look out for talented individuals to join our team. If you're passionate about game development, reach out. :D",
-                  roundedAvatar: true,
+                  roundedAvatar: false,
                   avatarScale: 1,
                 },
               ].map((member) => (

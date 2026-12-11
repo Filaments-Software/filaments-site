@@ -56,7 +56,8 @@ export default async function Home() {
       id: 4,
       ident: "causal",
       title: "Causal",
-      description: "A first-person liminal puzzle game, set in a research facility.",
+      description:
+        "A first-person liminal puzzle game, set in a research facility.",
       image: "/images/causal/causal-thumb.png",
       platforms: ["PC"],
       releaseStatus: "In Development",

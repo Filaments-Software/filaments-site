@@ -4,6 +4,27 @@
 @theme inline {
   --font-montserrat: var(--font-montserrat);
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-special: var(--font-special);
+  --font-poppins: var(--font-poppins);
+  --font-jetbrains: var(--font-jetbrains);
+}
+
+/* Palette sampled from the Bloodsigil in-game UI styles. */
+@theme {
+  --color-wiki-bg: #0d0708;
+  --color-wiki-panel: #171010;
+  --color-wiki-panel-2: #201616;
+  --color-wiki-line: #3a0a0e;
+  --color-wiki-parchment: #e8ddcf;
+  --color-wiki-body: #cbbfb2;
+  --color-wiki-muted: #9b8080;
+  --color-wiki-gold: #d4b060;
+  --color-wiki-red: #c1121f;
+  --color-wiki-red-bright: #e63946;
+  --color-wiki-green: #6a9a6a;
+  --color-wiki-blue-bright: #7fb0e8;
+  --color-wiki-purple: #b98ad6;
+  --color-wiki-warn: #f0c040;
 }
 
 /* Make sure Montserrat applies to all text by default */
@@ -14,3 +35,364 @@
 }
 
 /* Rest of your existing CSS */
+
+/*
+ * Bloodsigil edge language.
+ *
+ * No borders, anywhere: the wiki and the landing page share this layer.
+ * Every edge below is a baked mask grown from the game's own blotch textures
+ * (`blotch_bg_left/right`, `blotch-sparse`). Each asset has alpha 0 on all
+ * four sides, so stretching one to any box never produces a straight cut.
+ * Regenerate with `python3 scripts/bake-edges.py`.
+ */
+@layer base {
+  :root {
+    --edge-ink: url("/images/bloodsigil/edges/ink.webp");
+    --edge-ink-rail: url("/images/bloodsigil/edges/ink-rail.webp");
+    --edge-rule: url("/images/bloodsigil/edges/rule.webp");
+    --edge-rule-thin: url("/images/bloodsigil/edges/rule-thin.webp");
+    --edge-seam: url("/images/bloodsigil/edges/seam.webp");
+    --edge-seam-thin: url("/images/bloodsigil/edges/seam-thin.webp");
+    --edge-drip: url("/images/bloodsigil/edges/drip.webp");
+    --edge-frame-a: url("/images/bloodsigil/edges/frame-callout-a.webp");
+    --edge-frame-b: url("/images/bloodsigil/edges/frame-callout-b.webp");
+    --edge-frame-c: url("/images/bloodsigil/edges/frame-callout-c.webp");
+    --edge-tile-a: url("/images/bloodsigil/edges/frame-tile-a.webp");
+    --edge-tile-b: url("/images/bloodsigil/edges/frame-tile-b.webp");
+    --edge-tile-c: url("/images/bloodsigil/edges/frame-tile-c.webp");
+    --edge-slot-a: url("/images/bloodsigil/edges/frame-slot-a.webp");
+    --edge-slot-b: url("/images/bloodsigil/edges/frame-slot-b.webp");
+    --edge-slot-c: url("/images/bloodsigil/edges/frame-slot-c.webp");
+  }
+}
+
+@layer components {
+  /* 01 — active state: the words are stained, not the row. */
+  .edge-ink {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .edge-ink::before {
+    content: "";
+    position: absolute;
+    inset: -6px -13px -7px -9px;
+    z-index: -1;
+    background: var(--edge-ink) 47% 50% / 122% 112% no-repeat;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .edge-ink--rail::before {
+    inset: -4px -9px -5px -6px;
+    background-image: var(--edge-ink-rail);
+    background-position: 47% 50%;
+    background-size: 118% 108%;
+  }
+
+  .edge-ink:hover::before {
+    opacity: 0.18;
+  }
+
+  .edge-ink[data-edge="active"]::before,
+  .edge-ink[data-edge="active"]:hover::before {
+    opacity: 0.95;
+  }
+
+  /* Quiet stain for the small outbound links in the sidebar foot. */
+  .edge-ink[data-edge="quiet"]::before {
+    inset: -5px -9px -6px -7px;
+    opacity: 0.3;
+  }
+
+  .edge-ink[data-edge="quiet"]:hover::before {
+    opacity: 0.55;
+  }
+
+  /* 03 — rules that dry out at both ends. */
+  .edge-rule {
+    height: 9px;
+    background: var(--edge-rule) 0 0 / 100% 100% no-repeat;
+    opacity: 0.42;
+  }
+
+  .edge-rule--thin {
+    height: 7px;
+    background-image: var(--edge-rule-thin);
+    opacity: 0.45;
+  }
+
+  .edge-label::after {
+    content: "";
+    display: block;
+    height: 8px;
+    margin-top: 6px;
+    background: var(--edge-rule) 0 0 / 100% 100% no-repeat;
+    opacity: 0.38;
+  }
+
+  /* Table rows: the stroke sits on the row box, so cells stay borderless. */
+  .edge-row {
+    background-image:
+      linear-gradient(rgba(13, 7, 8, 0.55), rgba(13, 7, 8, 0.55)),
+      var(--edge-rule-thin);
+    background-size:
+      100% 100%,
+      100% 6px;
+    background-position:
+      0 0,
+      0 100%;
+    background-repeat: no-repeat;
+  }
+
+  .edge-row--head {
+    background-image:
+      linear-gradient(rgba(13, 7, 8, 0.4), rgba(13, 7, 8, 0.4)),
+      var(--edge-rule);
+    background-size:
+      100% 100%,
+      100% 9px;
+  }
+
+  /* 04 — four corner ticks instead of a frame. */
+  .edge-brackets {
+    position: relative;
+    background-image:
+      linear-gradient(#8a1a22, #8a1a22), linear-gradient(#8a1a22, #8a1a22),
+      linear-gradient(#59382a, #59382a), linear-gradient(#59382a, #59382a),
+      linear-gradient(#59382a, #59382a), linear-gradient(#59382a, #59382a),
+      linear-gradient(#8a1a22, #8a1a22), linear-gradient(#8a1a22, #8a1a22);
+    background-size:
+      15px 1.5px,
+      1.5px 15px,
+      15px 1.5px,
+      1.5px 15px,
+      15px 1.5px,
+      1.5px 15px,
+      15px 1.5px,
+      1.5px 15px;
+    background-position:
+      0 0,
+      0 0,
+      100% 0,
+      100% 0,
+      0 100%,
+      0 100%,
+      100% 100%,
+      100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  /* 05 — the sidebar edge is a stain down the fold. */
+  .edge-seam::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -34px;
+    bottom: 0;
+    width: 64px;
+    background: var(--edge-seam) 0 0 / 100% 100% no-repeat;
+    opacity: 0.24;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 9%,
+      #000 91%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 9%,
+      #000 91%,
+      transparent
+    );
+  }
+
+  /* The drawer is an overlay: its stain can carry more weight than the
+     in-flow column, and a narrower one reads better against the shadow. */
+  .edge-seam--overlay::after {
+    right: -14px;
+    width: 34px;
+    background-image: var(--edge-seam-thin);
+    opacity: 0.5;
+  }
+
+  .edge-bar {
+    position: relative;
+  }
+
+  .edge-bar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 8px;
+    background: var(--edge-rule) 0 0 / 100% 100% no-repeat;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* 02 — baked frames, one asset per panel size. */
+  .edge-frame {
+    position: relative;
+  }
+
+  .edge-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--edge-frame-a) 0 0 / 100% 100% no-repeat;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .edge-frame[data-v="b"]::before {
+    background-image: var(--edge-frame-b);
+  }
+
+  .edge-frame[data-v="c"]::before {
+    background-image: var(--edge-frame-c);
+  }
+
+  .edge-frame > * {
+    position: relative;
+  }
+
+  .edge-frame-tile {
+    position: relative;
+  }
+
+  .edge-frame-tile::before {
+    content: "";
+    position: absolute;
+    inset: -5px -6px;
+    background: var(--edge-tile-a) 0 0 / 100% 100% no-repeat;
+    opacity: 0.62;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .edge-frame-tile[data-v="b"]::before {
+    background-image: var(--edge-tile-b);
+  }
+
+  .edge-frame-tile[data-v="c"]::before {
+    background-image: var(--edge-tile-c);
+  }
+
+  .edge-frame-tile:hover::before {
+    opacity: 0.95;
+  }
+
+  .edge-frame-slot {
+    position: relative;
+  }
+
+  .edge-frame-slot::before {
+    content: "";
+    position: absolute;
+    inset: -4px -5px;
+    background: var(--edge-slot-a) 0 0 / 100% 100% no-repeat;
+    opacity: 0.7;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .edge-frame-slot[data-v="b"]::before {
+    background-image: var(--edge-slot-b);
+  }
+
+  .edge-frame-slot[data-v="c"]::before {
+    background-image: var(--edge-slot-c);
+  }
+
+  .edge-frame-slot:hover::before {
+    opacity: 1;
+  }
+
+  .edge-frame-slot > * {
+    position: relative;
+  }
+
+  .edge-frame-tile > * {
+    position: relative;
+  }
+
+  /* Small marks: the "required" tags in the component tables. */
+  .edge-tag {
+    position: relative;
+  }
+
+  .edge-tag::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    bottom: -1px;
+    left: -2px;
+    height: 5px;
+    background: var(--edge-rule-thin) 0 0 / 100% 100% no-repeat;
+    opacity: 0.75;
+  }
+
+  /*
+   * Landing page. Same masks, page-scale: cards are baked at 360x470 because
+   * three columns land there, and CTAs at 190x54 because a button is not a
+   * scaled-down weapon slot.
+   */
+  /* A quote is bracketed by stains, never by a left rule. */
+  .edge-quote {
+    position: relative;
+  }
+
+  .edge-quote::before,
+  .edge-quote::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 9px;
+    background: var(--edge-rule) 0 0 / 100% 100% no-repeat;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .edge-quote::before {
+    top: -1.15rem;
+  }
+
+  .edge-quote::after {
+    bottom: -1.15rem;
+  }
+
+  /* The one moving mark on the page: a bead hanging off the hero. */
+  .edge-drip {
+    display: block;
+    width: 15px;
+    height: 62px;
+    background: var(--edge-drip) 50% 0 / 100% 100% no-repeat;
+    opacity: 0.42;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .edge-drip {
+      animation: edge-drip-fall 5.2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes edge-drip-fall {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(-2px);
+    }
+
+    50% {
+      opacity: 0.55;
+      transform: translateY(3px);
+    }
+  }
+}
