@@ -58,12 +58,10 @@ export function HowToPlaySection() {
       <SubHeading id={headings.controls.id} title={headings.controls.title}>
         <div className="space-y-6">
           <p className="text-wiki-body max-w-[72ch] text-[15px] leading-[1.8]">
-            Movement and shooting use the usual FPS bindings. These are the ones
-            Bloodsigil adds, starting with the three that catch almost every
-            first run.
+            Heres some essential keybind information when you join for the first time:
           </p>
 
-          <ul className="max-w-[72ch] space-y-5">
+          <ul className="max-w-[72ch] space-y-15">
             <li>
               <div className="flex items-center gap-3">
                 <Key>B</Key>
@@ -128,8 +126,8 @@ export function HowToPlaySection() {
           </ul>
 
           <div>
-            <SubLabel>Bloodsigil-only keys</SubLabel>
-            <ul className="text-wiki-body grid max-w-[72ch] gap-x-10 gap-y-1.5 text-sm sm:grid-cols-2">
+            <SubLabel>Essential controls</SubLabel>
+            <ul className="text-wiki-body grid max-w-[72ch] gap-x-10 gap-y-5 text-sm sm:grid-cols-2">
               <li>
                 <Key>E</Key> - Grab, carry, use
               </li>

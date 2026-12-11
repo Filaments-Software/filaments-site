@@ -14,8 +14,8 @@ export function BarricadingSection() {
       <SubHeading id={headings.buildables.id} title={headings.buildables.title}>
         <Prose>
           <p>
-            Barricading &mdash; usually just called{" "}
-            <span className="text-wiki-parchment">cading</span> &mdash; starts
+            Barricading (usually just called{" "}
+            <span className="text-wiki-parchment">cading</span>) starts
             with the props scattered around the map: furniture, crates,
             shelving, appliances. Grab one with <Key>E</Key>, use the scroll
             wheel to push or pull it, and hold <Key>R</Key> while moving the

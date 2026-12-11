@@ -266,6 +266,11 @@ export function WikiNav() {
 function NavFooter() {
   return (
     <>
+      {/* Bump this whenever the wiki content is edited. */}
+      <p className="text-wiki-muted text-[11.5px] leading-relaxed italic">
+        Last edited: Dec. 10th 2026
+      </p>
+
       <p className="text-wiki-muted text-[11.5px] leading-relaxed italic">
         This wiki is maintained by Filaments Software. Spotted an error or
         something missing? Tell us on Discord and we will fix it.
