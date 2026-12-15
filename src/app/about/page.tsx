@@ -119,10 +119,9 @@ export default function AboutPage() {
               something greater than any single experience.
             </p>
             <p className="mb-4 text-gray-300">
-              Our motto embodies Filaments&apos;
-              approach to game development. We believe in learning from what
-              works, then evolving those ideas into something fresh and
-              distinctly our own, thus...
+              Our motto embodies Filaments&apos; approach to game development.
+              We believe in learning from what works, then evolving those ideas
+              into something fresh and distinctly our own, thus...
             </p>
             <p className="mx-auto max-w-3xl text-center text-2xl font-bold text-blue-300">
               &quot;Don&apos;t copy; Iterate&quot;

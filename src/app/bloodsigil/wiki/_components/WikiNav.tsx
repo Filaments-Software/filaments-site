@@ -10,17 +10,24 @@ import { useActiveHeading } from "@/app/bloodsigil/wiki/_components/use-active-h
 import { WikiIcon } from "@/app/bloodsigil/wiki/_components/WikiIcon";
 import { WikiNavTree } from "@/app/bloodsigil/wiki/_components/WikiNavTree";
 import {
+  type WikiNavModel,
   wikiElsewhere,
-  wikiPageHeadings,
-  wikiSectionByPathname,
+  wikiPageByPathname,
 } from "@/app/bloodsigil/wiki/_content/wiki-structure";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function WikiNav() {
+interface WikiNavProps {
+  /** Pages, categories and headings, built on the server from the page files. */
+  model: WikiNavModel;
+  /** `Dec. 12th 2026`, resolved from the wiki's own history on the server. */
+  lastEdited: string | null;
+}
+
+export function WikiNav({ model, lastEdited }: WikiNavProps) {
   const pathname = usePathname() ?? "";
-  const current = wikiSectionByPathname(pathname);
+  const current = wikiPageByPathname(model, pathname);
   const currentId = current?.id ?? null;
 
   // The expanded page follows the route unless the reader has opened another
@@ -39,8 +46,7 @@ export function WikiNav() {
   const panelRef = useRef<HTMLDivElement>(null);
 
   const headingIds = useMemo(
-    () =>
-      current ? wikiPageHeadings(current).map((heading) => heading.id) : [],
+    () => (current ? current.headings.map((heading) => heading.id) : []),
     [current],
   );
   const activeHeadingId = useActiveHeading(headingIds);
@@ -139,6 +145,7 @@ export function WikiNav() {
           className="mt-6 min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-wiki-line)_transparent] overflow-y-auto px-3 pb-6 xl:px-4"
         >
           <WikiNavTree
+            model={model}
             currentId={currentId}
             activeHeadingId={activeHeadingId}
             openId={openId}
@@ -150,7 +157,7 @@ export function WikiNav() {
 
         <div className="shrink-0 px-6 pt-4 pb-6 xl:px-8">
           <div aria-hidden="true" className="edge-rule -mx-6 mb-4 xl:-mx-8" />
-          <NavFooter />
+          <NavFooter lastEdited={lastEdited} />
         </div>
       </aside>
 
@@ -243,6 +250,7 @@ export function WikiNav() {
               className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-wiki-line)_transparent] overflow-y-auto px-3 py-4"
             >
               <WikiNavTree
+                model={model}
                 currentId={currentId}
                 activeHeadingId={activeHeadingId}
                 openId={openId}
@@ -254,7 +262,7 @@ export function WikiNav() {
 
             <div className="shrink-0 px-5 pt-3 pb-5">
               <div aria-hidden="true" className="edge-rule -mx-5 mb-4" />
-              <NavFooter />
+              <NavFooter lastEdited={lastEdited} />
             </div>
           </div>
         </div>
@@ -263,17 +271,18 @@ export function WikiNav() {
   );
 }
 
-function NavFooter() {
+function NavFooter({ lastEdited }: { lastEdited: string | null }) {
   return (
     <>
-      {/* Bump this whenever the wiki content is edited. */}
-      <p className="text-wiki-muted text-[11.5px] leading-relaxed italic">
-        Last edited: Dec. 10th 2026
-      </p>
+      {lastEdited ? (
+        <p className="text-wiki-muted text-[11.5px] leading-relaxed italic">
+          Last edited: {lastEdited}
+        </p>
+      ) : null}
 
       <p className="text-wiki-muted text-[11.5px] leading-relaxed italic">
-        This wiki is maintained by Filaments Software. Spotted an error or
-        something missing? Tell us on Discord and we will fix it.
+        Spotted an error or something missing? Tell us on Discord and we will
+        fix it.
       </p>
 
       <Link

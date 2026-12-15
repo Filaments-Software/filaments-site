@@ -1,6 +1,5 @@
-import { type ReactNode } from "react";
+import Image from "next/image";
 
-import { ArcaneMark, BloodsigilMark, CorruptedMark } from "./icons";
 import { SectionHead } from "./SectionHead";
 import { Tag } from "./Tag";
 import {
@@ -9,16 +8,34 @@ import {
   type SigilTone,
 } from "../_content/bloodsigil-page";
 
-const marks: Record<SigilId, (props: { className?: string }) => ReactNode> = {
-  bloodsigil: BloodsigilMark,
-  "arcane-sigil": ArcaneMark,
-  "corrupted-sigil": CorruptedMark,
+interface MarkArt {
+  src: string;
+  width: number;
+  height: number;
+}
+
+const marks: Record<SigilId, MarkArt> = {
+  bloodsigil: {
+    src: "/images/bloodsigil/wiki/sigils/blood-sigil.webp",
+    width: 510,
+    height: 1024,
+  },
+  "arcane-sigil": {
+    src: "/images/bloodsigil/wiki/sigils/arcane-sigil.webp",
+    width: 510,
+    height: 1024,
+  },
+  "corrupted-sigil": {
+    src: "/images/bloodsigil/wiki/sigils/corrupted-sigil.webp",
+    width: 601,
+    height: 1154,
+  },
 };
 
 const toneText: Record<SigilTone, string> = {
   blood: "text-wiki-red-bright",
   arcane: "text-wiki-blue-bright",
-  corrupt: "text-[#c9a3a3]",
+  corrupt: "text-wiki-green",
 };
 
 export function SigilEntries() {
@@ -37,14 +54,20 @@ export function SigilEntries() {
       </div>
 
       {sigils.map((sigil) => {
-        const Mark = marks[sigil.id];
+        const mark = marks[sigil.id];
 
         return (
           <article
             key={sigil.id}
             className="edge-row grid grid-cols-1 gap-5 py-7 sm:grid-cols-[72px_1fr] sm:items-start sm:gap-7"
           >
-            <Mark className="h-12 w-12 shrink-0" />
+            <Image
+              src={mark.src}
+              alt=""
+              width={mark.width}
+              height={mark.height}
+              className="h-24 w-auto shrink-0 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]"
+            />
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-3">

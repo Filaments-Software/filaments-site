@@ -66,7 +66,7 @@ export const sigils = [
     id: "bloodsigil",
     name: "Bloodsigil",
     tone: "blood",
-    wip: true,
+    wip: false,
     intro:
       "An origin Arcane sigil. The Chaos fields imbue this crystal with otherworldly powers. Survivors near it feel threatened.",
     effects: [
@@ -169,8 +169,8 @@ export const bestiary = [
     ],
   },
   {
-    id: "nightmares",
-    name: "Nightmares",
+    id: "bosses",
+    name: "Bosses",
     wip: true,
     boss: true,
     entries: [
@@ -185,7 +185,7 @@ export const bestiary = [
         more: false,
       },
       {
-        name: "Seethe.",
+        name: "Nightmare.",
         detail: "A blackened entity that gives blindness to those it affects",
         more: false,
       },
@@ -209,7 +209,7 @@ export const systems = [
     index: "01",
     name: "Wave System",
     wip: false,
-    body: "Survivors face six waves of escalating undead assault. Each wave brings deadlier strains and more relentless attackers. The horde learns from your tactics, adapting their approach as the night wears on.",
+    body: "Survivors face six waves of escalating undead assault. Each wave brings deadlier strains and more relentless attackers. The undead learn from your tactics, adapting their approach as the night wears on.",
     note: "If the final timer expires, Overtime triggers. The undead grow stronger every minute until extraction or extinction.",
   },
   {
@@ -217,7 +217,7 @@ export const systems = [
     index: "02",
     name: "Barricade System",
     wip: false,
-    body: "Turn the environment against the horde. Prop fortifications, seal entry points, and hold the line against relentless assaults.",
+    body: "Turn the environment against the undead. Prop fortifications, seal entry points, and hold the line against relentless assaults.",
     note: "Engineers raise automated defenses. Alchemists rig traps that slow or detonate the undead. Barricades hold only as long as their foundations stand.",
   },
   {

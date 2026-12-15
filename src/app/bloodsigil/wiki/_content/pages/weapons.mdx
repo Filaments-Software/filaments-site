@@ -1,0 +1,185 @@
+import Image from "next/image";
+
+import {
+  AmmoTiles,
+  CombatLoops,
+  WeaponCategories,
+  WeaponSlots,
+} from "@/app/bloodsigil/wiki/_components/mdx/WeaponBlocks";
+
+export const page = {
+  id: "weapons",
+  slug: "weapons",
+  title: "Weapons & Combat",
+  category: "gameSystems",
+  side: "both",
+  icon: "fire",
+  description:
+    "Fight for your life.",
+};
+
+export const headings = {
+  combat: "Combat Overview",
+  overview: "Weapon Overview",
+  ammo: "Ammo Types",
+  deployables: "Deployables",
+  bloodArmor: "Blood Armor",
+  zombieCombat: "Undead Combat",
+};
+
+<Section of="combat">
+  <Prose>
+
+Combat is split into 2 categories: One is for `Humans` the other for `Zombies`. 
+
+  </Prose>
+
+<CombatLoops />
+</Section>
+
+<Section of="overview">
+  <div>
+    <SubLabel>Weapon Slots</SubLabel>
+    <Prose>
+
+Players carry weapons across multiple slots, accessible with the number keys `1`-`6` or the scroll wheel, Hold a slot key to get a `radial menu`. 
+Slots are categorized by weapon type: primary firearms, sidearms, melee weapons, tools, and deployables. You're not limited to how many you can hold.
+
+    </Prose>
+    <WeaponSlots />
+  </div>
+
+  <div className="mt-8">
+    <WeaponCategories />
+  </div>
+</Section>
+
+<Section of="ammo">
+  <Prose>
+
+Different weapons consume different ammunition. Later, they will have intrinsic
+properties.
+
+  </Prose>
+  <AmmoTiles />
+</Section>
+
+<Section of="deployables">
+  <div className="space-y-8">
+  <div>
+    <Prose>
+
+Deployables are human placed constructs used to assist the living buy, defend, or attack the undead.
+All of them can be destroyed by the zombies. So put them in good places where they cant get swung at.
+
+    </Prose>
+  </div>
+    <div>
+      <SubLabel>Arsenal Crates</SubLabel>
+      <Prose>
+
+Arsenal Crates are portable weapon shops that players can purchase and deploy
+into the world. Once placed, any human can interact with a crate to buy weapons
+and supplies using Regular Points. Each player can only deploy one if they don't
+have one already or far enough away from another Arsenal Crate. Humans that dont buy a crate will have one spawned by the Arcane sigil. (Max 1, permanent ownership to sigil.)
+`Be sure to buy one to get extra points from other player's purchases. Sigil-owned ones dont give points!`
+
+      </Prose>
+    </div>
+
+    <div>
+      <SubLabel>Resupply Crates</SubLabel>
+      <Prose>
+
+A deployable resupply station that humans can place in the world. Once active,
+nearby players can interact with it to restock ammunition. It has a max of 10 charges, regenerating on a cooldown.
+
+      </Prose>
+    </div>
+
+    <div>
+      <SubLabel>Remantlers</SubLabel>
+      <Callout variant="b">
+
+A deployable tool station that will let nearby players upgrade their equipment.
+
+Weapons have tiers. Higher tiers unlock as the game progresses.
+
+Add specific attachments to uptick your weapon's tier, e.g. USP with a mag
+upgrade becomes USP+1.
+
+      </Callout>
+    </div>
+
+  </div>
+</Section>
+
+<Section of="bloodArmor">
+  <div className="flex max-w-[72ch] items-start gap-4">
+    <Image
+      src="/images/bloodsigil/bloodarmor.png"
+      alt=""
+      width={80}
+      height={80}
+      className="h-14 w-14 shrink-0 object-contain"
+    />
+    <Prose>
+
+Dealing melee damage to zombies grants **Blood Armor**, a protective layer
+forged from aggression. It mitigates damage to you and debuff damage ticks
+like poison or bleed.
+
+    </Prose>
+
+  </div>
+</Section>
+
+<Section of="zombieCombat">
+  <div className="space-y-6">
+    <Prose>
+
+Claws are the undead's default weapon, and the same set carries the per-type
+debuffs every zombie applies: a wound on any hit, a leg hit that hinders, soften
+on the heavier lines, sap on the spectral and chemical ones. 
+Bosses are the exception, they can carry a weapon of their own.
+
+Four debuffs carry that work, and each archetype applies its own mix. **Wound**
+is bleed that stacks. **Hinder** only lands on a leg hit and cuts speed.
+**Soften** makes the victim take more from everything that lands afterwards, and
+**Sap** cuts the damage they deal back. Etc.
+
+  </Prose>
+
+<List>
+  <li>
+    You have unlimited lives and the humans have one each. Dying is part of the
+    job, so swap types often and strategize.
+  </li>
+  <li>
+    Pick your spawn. Flesh Creepers can build nests to help you spawn closer to the Humans.
+  </li>
+  <li>
+      Destroy the humans' supports. Target sigils, deployables, and especially loose props. They really hate that.
+  </li>
+  <li>
+    Leg hits cut speed. So if you get close and manage to slow them, it might mean a easy brain eaten.
+  </li>
+  <li>
+    Go for the hurt ones. Sixth Sense (`F`) shows you which humans are already low, all undead have the ability.
+  </li>
+</List>
+
+<MoreLink href="/bloodsigil/wiki/zombie-archetypes">Undead Archetypes</MoreLink>
+
+  <div>
+    <SubLabel>Sixth Sense</SubLabel>
+    <Prose>
+
+Zombies have a another sense, its a tap into the cosmic Chaos from the energies of the gravescape. Pressing `F` will enter this mode to allow
+you to see in the dark, see the positional auras of Humans, and how hurt they are. Utilize it as much as possible in case you find a easy kill.
+
+    </Prose>
+
+  </div>
+  </div>
+</Section>

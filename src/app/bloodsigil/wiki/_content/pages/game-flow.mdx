@@ -1,0 +1,119 @@
+export const page = {
+  id: "game-flow",
+  slug: "game-flow",
+  title: "Game Flow",
+  category: "gameSystems",
+  side: "both",
+  icon: "flow",
+  description:
+    "Round structure, wave timing, undead unlocks and how far the game scales.",
+};
+
+export const headings = {
+  waveOverview: "Wave Overview",
+  mapProgression: "Map Progression",
+  zombieConversion: "Undead Conversion",
+  replay: "Replay System",
+};
+
+<Section of="waveOverview">
+  <Prose>
+
+An entire game consists of 13 stages:
+6 Active waves, 5 Intermissions, 1 Preparation, and 1 Ending.
+
+`Preparation -> Wave 1 -> Intermission -> Wave 2..6 -> Ending`
+
+The waves get longer as the round goes on, and the intermissions between them
+are where the survivors resupply, repair, and more. 
+On the undead side you spawn at a zombie spawn point and go to attack the survivors right away.
+
+  </Prose>
+
+  <div className="mt-8 space-y-8">
+
+    <div>
+      <SubLabel>Undead unlocks</SubLabel>
+      <Prose>
+
+As waves progress, certain archetypes unlock and current ones upgrade into other variants.
+i.e. A regular zombie becomes a brood zombie with a different stat set and visual look.
+
+      </Prose>
+    </div>
+
+    <div>
+      <SubLabel>Bots</SubLabel>
+      <Prose>
+
+The less players there are online, the more likely you will see bots be added into the game.
+Generally its a 2:1 ratio and as the waves go on there are more tacted on, capped, of course.
+There is a director that handles this, so it can vary based on other factors than just population.
+
+      </Prose>
+    </div>
+
+    <div>
+      <SubLabel>Weapon tiers</SubLabel>
+      <Prose>
+
+Like undead unlocks, weapons also have tiers that unlock as the game continues. You will need to
+upgrade your arsenal to be able to stand against the evolving undead horde.
+
+      </Prose>
+    </div>
+  </div>
+</Section>
+
+<Section of="mapProgression">
+  <Callout>
+
+Bloodsigil features a special map progression system that carries over between
+games. The outcome of each match influences the next map:
+
+<ul className="list-disc space-y-2 pl-5">
+  <li>
+    <span className="text-wiki-red-bright font-semibold">Undead Victory</span>{" "}
+    shifts the world toward **Chaotic**{" "}
+    maps. These are beaten-down, ruined environments reflecting the undead
+    win from the previous maps.
+  </li>
+  <li>
+    <span className="text-wiki-blue-bright font-semibold">Human Victory</span>{" "}
+    shifts the world toward **Orderly**{" "}
+    maps. These are liminal, pristine spaces representing humanity's hold.
+  </li>
+</ul>
+
+Performance from either team further shapes the voting pool. Strong
+performances expand your side's map options for the next round.
+
+  </Callout>
+</Section>
+
+<Section of="zombieConversion">
+  <Prose>
+
+When a human dies during an active wave, they don't respawn; they rise as a
+zombie, turning against their former allies. Zombies can kill 4 survivors to redeem and get back into the fight.
+
+You can volunteer to become a zombie by standing too far away from the Sigils or dying at any time as a human. 
+Also there is a `/suicide` command you can use at anytime.
+
+  </Prose>
+</Section>
+
+<Section of="replay">
+  <Prose>
+
+<div aria-hidden="true" className="edge-rule edge-rule--thin mb-4" />
+
+<div className="text-wiki-gold/90">
+
+If the humans are wiped out too early, the game may trigger a **Replay**.
+The threshold for this is `1:30` into `Wave 2`, past it and the game is no longer eligible.
+
+</div>
+
+  </Prose>
+</Section>

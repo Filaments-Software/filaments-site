@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-import { wikiAdjacent } from "@/app/bloodsigil/wiki/_content/wiki-structure";
+import { type WikiAdjacentPages } from "@/app/bloodsigil/wiki/_content/wiki-structure";
 
 interface PageNavProps {
-  sectionId: string;
+  adjacent: WikiAdjacentPages;
 }
 
 const linkBase =
@@ -15,8 +15,8 @@ const kicker =
 const title =
   "font-special text-wiki-parchment group-hover:text-wiki-gold block text-[15px] tracking-[1px] transition-colors";
 
-export function PageNav({ sectionId }: PageNavProps) {
-  const { prev, next } = wikiAdjacent(sectionId);
+export function PageNav({ adjacent }: PageNavProps) {
+  const { prev, next } = adjacent;
 
   if (!prev && !next) return null;
 

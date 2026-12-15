@@ -1,0 +1,132 @@
+import {
+  optionalComponents,
+  requiredComponents,
+} from "@/app/bloodsigil/wiki/_content/map-making";
+import { MapTestOverlay } from "@/app/bloodsigil/wiki/_components/mdx/MapTestOverlay";
+
+export const page = {
+  id: "map-making",
+  slug: "map-making",
+  title: "Map Making Guide",
+  category: "forMappers",
+  side: "both",
+  icon: "map",
+  description:
+    "Required and optional components, the map test mode, and design tips for building a Bloodsigil map.",
+};
+
+export const headings = {
+  required: "Required Components",
+  optional: "Optional Components",
+  testing: "Testing Your Map",
+  tips: "Design Tips",
+};
+
+<Section of="required">
+  <Prose>
+
+Every Bloodsigil map needs the following GameObjects and components for the game
+to function:
+
+  </Prose>
+  <div className="mt-6">
+    <ComponentTable caption="Required Bloodsigil map components" rows={requiredComponents} />
+  </div>
+</Section>
+
+<Section of="optional">
+  <div className="mt-2">
+    <ComponentTable
+      caption="Optional Bloodsigil map components"
+      rows={optionalComponents}
+    />
+  </div>
+</Section>
+
+<Section of="testing">
+  <Prose>
+
+Mappers can host a restricted **Map Test** session without needing to be on the
+official whitelist. Add the following to your S&box host launch arguments:
+
+  </Prose>
+  <CodeBlock>+bs_maptest 1</CodeBlock>
+  <Prose>
+
+When this convar is set the server creates a **Friends Only** lobby capped at
+**4 players**. The lobby name is automatically set to <Chip>[Map Test] &lt;Map Title&gt;</Chip>, so collaborators can find it in the Steam friends list or server browser.
+
+  </Prose>
+
+<List>
+  <li>
+    <strong className="text-wiki-parchment font-semibold">
+      Listen server:
+    </strong>{" "}
+    share your Steam ID and friends can connect via{" "}
+    <Chip>connect &lt;SteamID&gt;</Chip> or join through the Steam friends list.
+  </li>
+  <li>
+    <strong className="text-wiki-parchment font-semibold">
+      Dedicated server:
+    </strong>{" "}
+    the session appears in the server browser and Steam friends list
+    automatically.
+  </li>
+  <li>
+    A yellow **MAP TEST MODE** overlay
+    is shown to all connected players as a reminder.
+  </li>
+</List>
+
+  <div className="mt-8 max-w-[72ch]">
+    <SubLabel>In-game overlay</SubLabel>
+    <MapTestOverlay />
+  </div>
+</Section>
+
+<Section of="tips">
+  <List className="text-wiki-body max-w-[72ch] list-disc space-y-3 pl-5 text-[15px] leading-[1.8]">
+    <li>
+      Place{" "}
+      **
+        sigil spawns in distinct areas
+      **{" "}
+      so each relocation feels like defending a new position.
+    </li>
+    <li>
+      Give{" "}
+      **
+        zombies multiple routes of attack
+      **
+      . Avoid single-choke designs that make barricading trivial.
+    </li>
+    <li>
+      Scatter{" "}
+      **plenty of physics props**{" "}
+      throughout the map as barricade building materials.
+    </li>
+    <li>
+      **Bake NavMesh** over all
+      walkable surfaces, this includes <Chip>Is Blocker</Chip> area navmesh
+      objects. You should also make <Chip>leap-required</Chip> navmesh links
+      that can tell AI and bots with leaping capabilities to traverse via their
+      abilities.
+    </li>
+    <li>
+      Consider **vertical gameplay**.
+      Zombies can jump over low barricades.
+    </li>
+    <li>
+      You only need to place zombie spawns and sigil spawns explicitly. Human
+      spawn points come from the Sigil prefab itself, which contains a
+      BloodsigilSpawnPoint child object.
+    </li>
+    <li>
+      Add the <Chip>nobuild</Chip> tag to props you do not want players to nail
+      barricades to. Objects with this tag are excluded from nail placement
+      traces. Use it on scenery, decorative geometry, or any surface that should
+      remain unnailable.
+    </li>
+  </List>
+</Section>

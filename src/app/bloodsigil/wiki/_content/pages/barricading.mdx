@@ -1,0 +1,78 @@
+export const page = {
+  id: "barricading",
+  slug: "barricading",
+  title: "Barricading",
+  category: "gameSystems",
+  side: "humans",
+  icon: "bricks",
+  description:
+    "Buildables, nails, repairs, phasing, and how the undead take a barricade apart.",
+};
+
+export const headings = {
+  buildables: "Buildable Objects",
+  nails: { title: "Nail System", id: "barricading-nail-system" },
+  health: { title: "Health & Repairs", id: "barricading-health-destruction" },
+  phasing: "Phasing",
+  breaking: "Breaking In",
+};
+
+<Section of="buildables">
+  <Prose>
+
+Barricading (usually just called **cading**) starts with the props scattered
+around the map: furniture, crates, shelving, appliances. Grab one with `E`, use the scroll wheel to push or pull it, and hold `R`
+while moving the mouse to rotate it. Each buildable has health that determines
+how much punishment it can withstand.
+
+  </Prose>
+
+- Bigger props are heavier. They slow you down more trying to haul them.
+- A prop that is not nailed down is not a barricade. Dont forget to nail them.
+- Props as they lose health, redden.
+- Doors can be broken to use as barricades.
+
+</Section>
+
+<Section of="nails">
+  <Prose>
+
+Use the Hammer's secondary attack to nail buildables to walls, floors, or other
+buildables. Each buildable supports up to 4 nails. Nails create rigid
+constraints between objects, holding your barricade together.
+
+  </Prose>
+
+- Nailing to the world creates a **Foundation**. The buildable freezes in place
+  and anchors everything connected to it
+- Foundations anchor entire **clusters** (up to 3 hops from a foundation) of
+  connected buildables
+- Each nail contributes a quarter of the buildable's base health; repairs grant
+  5s of reinforced 10% damage reduction
+- Hold `R` on a buildable with the Hammer to remove all its nails
+- Destroying a foundation can collapse the entire cluster it supports
+- Repairing a buildable will give it %10 damage reduction temporarily
+
+</Section>
+
+<Section of="health">
+  <Prose>
+
+The Hammer's primary attack repairs damaged buildables, so keep your barricades
+maintained.
+
+There is a set repairability health to each buildable/prop. Run out of repairability,
+you can no longer repair that prop.
+
+  </Prose>
+</Section>
+
+<Section of="phasing">
+  <Prose>
+
+Humans can press `Z` to **phase** through foundation buildables at
+greatly reduced speed. This lets you pass through your own barricades without
+dismantling them, though you're vulnerable while phasing.
+
+  </Prose>
+</Section>

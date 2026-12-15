@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { type ReactNode } from "react";
 
 interface SubHeadingProps {
@@ -45,6 +46,23 @@ export function Prose({ children }: { children: ReactNode }) {
     <div className="text-wiki-body max-w-[72ch] space-y-4 text-[15px] leading-[1.8] md:text-justify">
       {children}
     </div>
+  );
+}
+
+interface MoreLinkProps {
+  href: string;
+  children: ReactNode;
+}
+
+/** The `→ LABEL` cross-link that closes a section. */
+export function MoreLink({ href, children }: MoreLinkProps) {
+  return (
+    <Link
+      href={href}
+      className="font-jetbrains text-wiki-muted hover:text-wiki-gold focus-visible:outline-wiki-gold mt-2 inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase transition focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <span aria-hidden="true">→</span> {children}
+    </Link>
   );
 }
 

@@ -1,0 +1,143 @@
+import {
+  ControlCard,
+  IconNote,
+} from "@/app/bloodsigil/wiki/_components/mdx/HowToPlayBlocks";
+import { SigilCards } from "@/app/bloodsigil/wiki/_components/mdx/SigilCards";
+
+export const page = {
+  id: "how-to-play",
+  slug: "",
+  title: "How to Play",
+  category: "gettingStarted",
+  side: "both",
+  icon: "book",
+  description:
+    "The objective, the sigils, controls and currencies in Bloodsigil.",
+};
+
+export const headings = {
+  objective: "Objective",
+  controls: "Controls & Actions",
+  currency: "Currency System",
+};
+
+<Section of="objective">
+  <Prose>
+
+<IconNote
+  icon="/images/bloodsigil/survivoricon.png"
+  label="Humans"
+  text="must survive six waves of escalating zombie attacks and escape through the portal after the final wave. Build barricades, buy weapons, and protect the Arcane Sigil."
+/>
+
+<IconNote
+  icon="/images/bloodsigil/zombieicon.png"
+  label="The Undead"
+  text="must eliminate all humans. Every human who falls rises as one of the undead. Tear down barricades, overwhelm the survivors, and let nothing escape."
+/>
+
+  </Prose>
+
+  <div className="mt-8">
+    <SubLabel>The sigils</SubLabel>
+    <SigilCards />
+  </div>
+</Section>
+
+<Section of="controls">
+  <div className="space-y-6">
+    <p className="text-wiki-body max-w-[72ch] text-[15px] leading-[1.8]">Heres some essential keybind information when you join for the first time:</p>
+
+    <ul className="max-w-[72ch] space-y-15">
+      <ControlCard
+        keycap="B"
+        title="Buy menu"
+        href="/bloodsigil/wiki/weapons"
+        link="Weapons & Combat"
+      >
+        During Preparation you spend Worth Points at the Worth Shop. Once the
+        round starts, buying moves to Arsenal Crates deployed in the world and
+        costs Regular Points.
+      </ControlCard>
+
+      <ControlCard
+        keycap="E"
+        title="Cading"
+        href="/bloodsigil/wiki/barricading"
+        link="Barricading"
+      >
+        Grab a physics prop with `E`, hold `R` to rotate it,
+        and scroll to push or pull. Nail it to a wall or to another prop and it
+        becomes a barricade. You can nail props to other props up to 3 in a chain.
+      </ControlCard>
+
+      <ControlCard
+        keycap="Z"
+        title="Phasing"
+        href="/bloodsigil/wiki/barricading#barricading-phasing"
+        link="Phasing"
+      >
+        Hold `Z` to pass through your own foundations at greatly
+        reduced speed. It is the fastest way in and out of a cade.
+      </ControlCard>
+    </ul>
+
+    <div>
+      <SubLabel>Essential controls</SubLabel>
+      <ul className="text-wiki-body grid max-w-[72ch] gap-x-10 gap-y-5 text-sm sm:grid-cols-2">
+        <li> `E` - Grab, carry, use </li>
+        <li> Hold `R` - Rotate a held prop </li>
+        <li> `Scroll` - Push / pull distance </li>
+        <li> `X` - Freeze a buildable in world space (Hammer) </li>
+        <li> Hammer `LMB` / `RMB` - Repair / nail </li>
+        <li> `Z` - Phase through foundations </li>
+        <li> `B` - Buy menu </li>
+      </ul>
+    </div>
+
+    <div>
+      <SubLabel>If you are a zombie</SubLabel>
+      <p className="text-wiki-body max-w-[72ch] text-[14px] leading-relaxed">`LMB` is your attack, `RMB` is the secondary if your type has one, and `Q` and `R` carry the class ability and class action that most types leave empty: the creepers put a nest on `Q`, the headcrabs burrow on `R`. `N` opens the archetype menu and `F` toggles Sixth Sense. The buy menu, grab, hammer and phase keys are human tools: you cannot cade, repair, or pass through a barricade. These binds are default, so be sure to rebind them if you need to.</p>
+      <MoreLink href="/bloodsigil/wiki/weapons#weapons-zombie-combat">
+        Undead Combat
+      </MoreLink>
+    </div>
+
+    <div>
+      <SubLabel>Field notes</SubLabel>
+      <List className="text-wiki-body max-w-[72ch] list-disc space-y-2 pl-5 text-sm">
+        <li>Worth buying only happens during Preparation stage. If you dont buy anything, a random loadout will be given to you.</li>
+        <li>Keep your distance from Zombies. They are slower, but that doesnt mean they will go down easily!</li>
+        <li>Pay attention to regional damage. If you get shot or get swiped in the legs, you will get slowed and that means death.</li>
+        <li>Zombies have a sense to know exactly where you are. Wouldnt recommend hiding, some say they smell the arcane energies on you.</li>
+      </List>
+    </div>
+
+  </div>
+</Section>
+
+<Section of="currency">
+  <Prose>
+
+Buying is split across three currencies and three places: the Worth Shop from
+the `B` menu in Preparation, Arsenal Crates for Regular Points, and the
+Dark Shop for Dark Points.
+
+<Chip tone="gold">Worth Points</Chip> are granted during Preparation. Spend them
+at the Worth Shop for your starting loadout. They are limited so use them wisely.
+
+<Chip tone="green">Regular Points</Chip> are earned by humans for fighting
+zombies. Spend them at Arsenal Crates deployed during the match.
+
+<Chip tone="purple">Dark Points</Chip> are the undead's only currency. Zombies
+earn them by hurting humans, tearing barricades apart, and corrupting the Sigil.
+They are spent at the Dark Shop, used to buy upgrades to assist you in killing the
+survivors.
+
+  </Prose>
+  <Callout>
+
+The Dark Shop is not implemented yet. This will come with an `Upgrading` update.
+
+  </Callout>
+</Section>

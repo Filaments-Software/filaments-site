@@ -1,0 +1,3 @@
+# MDX whitespace is meaningful: a line break before inline JSX starts a new
+# block, so content files are laid out by hand rather than reflowed.
+*.mdx

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 /**
  * Site-wide footer for the marketing pages. The wiki owns its own chrome, so
@@ -64,12 +65,12 @@ export function SiteFooter() {
                   Bloodsigil
                 </a>
                 <span className="mx-1 text-gray-500">/</span>
-                <a
+                <Link
                   href="/bloodsigil/wiki"
                   className="transition hover:text-blue-400"
                 >
                   Wiki
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="/causal" className="transition hover:text-blue-400">

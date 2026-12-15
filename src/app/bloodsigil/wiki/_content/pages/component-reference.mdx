@@ -1,0 +1,41 @@
+import {
+  buildables,
+  spawnPoints,
+  worldObjects,
+} from "@/app/bloodsigil/wiki/_content/component-reference";
+
+export const page = {
+  id: "component-reference",
+  slug: "component-reference",
+  title: "Component Reference",
+  category: "forMappers",
+  side: "both",
+  icon: "cube",
+  description:
+    "Components and data assets mappers place or configure directly in the S&box scene editor.",
+};
+
+export const headings = {
+  spawnPoints: "Spawn Points",
+  buildables: "Buildables",
+  worldObjects: "World Objects",
+};
+
+<Prose>
+
+Components and data assets that mappers place or configure directly in the
+S&box scene editor. Engine-internal systems are excluded.
+
+</Prose>
+
+<Section of="spawnPoints">
+  <ComponentTable caption="Spawn point components" rows={spawnPoints} />
+</Section>
+
+<Section of="buildables">
+  <ComponentTable caption="Buildable components" rows={buildables} />
+</Section>
+
+<Section of="worldObjects">
+  <ComponentTable caption="World object components" rows={worldObjects} />
+</Section>

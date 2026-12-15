@@ -1,0 +1,71 @@
+import { ArchetypeGrid } from "@/app/bloodsigil/wiki/_components/mdx/ArchetypeGrid";
+
+export const page = {
+  id: "zombie-archetypes",
+  slug: "zombie-archetypes",
+  title: "Undead Archetypes",
+  category: "gameSystems",
+  side: "zombies",
+  icon: "skull",
+  description:
+    "Every archetype of the undead in Bloodsigil: the destruction, support and assault lines, the demibosses and bosses, the later forms each one upgrades into, and what each brings to the wave.",
+};
+
+export const headings = {
+  roles: "How Archetypes Work",
+  selection: "Choosing an Archetype",
+  destruction: "Destruction",
+  support: "Support",
+  assault: "Assault",
+  bosses: "Bosses",
+  others: "Other Undead",
+};
+
+<Section of="roles">
+  <Prose>
+
+You do not simply play a zombie, you play as an archetype of zombie. Each one
+serves a purpose and has unique abilities.
+
+Archetypes unlock as the waves climb. The select menu only offers what the
+current wave has opened up, so those types only show up later in the waves. You
+can freely swap between a majority of them.
+
+The keys are the same everywhere. `LMB` is the attack, `RMB` is the secondary where a type has one, `Q` is the class ability, `R` is the class action, and `F` is Sixth Sense for every one of them. What differs is which of those a card actually fills.
+
+An archetype is also a ladder. Later waves hand it a stronger form of the same body with the same job, and those forms are listed inside its card as **later forms**. They are upgrades, not separate archetypes.
+
+  </Prose>
+</Section>
+
+<Section of="selection">
+  <Prose>
+
+Press `N` as a zombie and the select menu opens. A card is an archetype, not a single body: pick a line and you stand up as the strongest form of it the current wave has opened, so the line you chose at wave one is still the line you are playing at wave six. Anything not unlocked yet is stamped with the wave that opens it, and **select** queues that line for your next spawn. You can pick again whenever the one you want is unlocked.
+
+  </Prose>
+
+  <MoreLink href="/bloodsigil/wiki/weapons#weapons-zombie-combat">
+    Undead Combat
+  </MoreLink>
+</Section>
+
+<Section of="destruction">
+  <ArchetypeGrid role="destruction" />
+</Section>
+
+<Section of="support">
+  <ArchetypeGrid role="support" />
+</Section>
+
+<Section of="assault">
+  <ArchetypeGrid role="assault" />
+</Section>
+
+<Section of="bosses">
+  <ArchetypeGrid role="bosses" />
+</Section>
+
+<Section of="others">
+  <ArchetypeGrid role="others" />
+</Section>
