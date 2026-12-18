@@ -29,7 +29,7 @@ export default async function Home() {
       description:
         "An immersive liminal exploration game inspired by the Backrooms and SCP Foundation lore.",
       image: "/images/limina/limina.png",
-      platforms: ["PC"],
+      platforms: ["PC", "Steam Deck"],
       releaseStatus: "Halted",
     },
     {
@@ -38,7 +38,7 @@ export default async function Home() {
       title: "Breach",
       description: "A modern reimagining of GMOD's Breach.",
       image: "/images/breach/title.png",
-      platforms: ["PC"],
+      platforms: ["PC", "Steam Deck"],
       releaseStatus: "Halted",
     },
     {
@@ -47,7 +47,7 @@ export default async function Home() {
       title: "Bloodsigil",
       description: "A modern reimagining of GMODs Zombie Survival.",
       image: "/images/bloodsigil/Bloodsigil-bck-logo-square.png",
-      platforms: ["PC"],
+      platforms: ["PC", "Steam Deck"],
       releaseStatus: "In Development",
       href: "/bloodsigil",
       playNow: false,
@@ -59,7 +59,7 @@ export default async function Home() {
       description:
         "A first-person liminal puzzle game, set in a research facility.",
       image: "/images/causal/causal-thumb.png",
-      platforms: ["PC"],
+      platforms: ["PC", "Steam Deck"],
       releaseStatus: "Halted",
       href: "/causal",
       playNow: true,
