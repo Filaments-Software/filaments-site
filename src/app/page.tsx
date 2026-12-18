@@ -60,7 +60,7 @@ export default async function Home() {
         "A first-person liminal puzzle game, set in a research facility.",
       image: "/images/causal/causal-thumb.png",
       platforms: ["PC"],
-      releaseStatus: "In Development",
+      releaseStatus: "Halted",
       href: "/causal",
       playNow: true,
     },
