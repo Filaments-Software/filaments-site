@@ -1,6 +1,7 @@
 export type WikiIconName =
   | "book"
   | "flow"
+  | "sparkles"
   | "fire"
   | "skull"
   | "bricks"

@@ -1,0 +1,67 @@
+import { StatusEffectGrid } from "@/app/bloodsigil/wiki/_components/mdx/StatusEffectGrid";
+import {
+  bloodPerkBuffs,
+  buffs,
+  debuffs,
+} from "@/app/bloodsigil/wiki/_content/status-effects";
+
+export const page = {
+  id: "status-effects",
+  slug: "status-effects",
+  title: "Status Effects",
+  category: "gameSystems",
+  side: "both",
+  icon: "sparkles",
+  description:
+    "Every buff and debuff in Bloodsigil: what each HUD icon means, how long it lasts, and how it stacks.",
+};
+
+export const headings = {
+  overview: "How Status Effects Work",
+  perks: "Blood Perk Buffs",
+  buffs: "Buffs",
+  debuffs: "Debuffs",
+};
+
+<Section of="overview">
+  <Prose>
+
+Status effects are the icons shown along the HUD. Buffs use a green bar and
+debuffs a red bar. Timed effects show their remaining time, and stackable
+effects show a stack count.
+
+Where a stackable effect has a penalty or bonus, that value grows linearly
+with the stack count up to the listed maximum. Durations are base values; some
+attacks apply shorter or longer versions.
+
+  </Prose>
+</Section>
+
+<Section of="perks">
+  <Prose>
+
+Permanent buffs bought at the Blood Sigil shop with max health. Max health
+never drops below 25.
+
+  </Prose>
+  <StatusEffectGrid entries={bloodPerkBuffs} tone="buff" />
+</Section>
+
+<Section of="buffs">
+  <Prose>
+
+Temporary or conditional buffs from weapons, sigils and zombie self-buffs.
+
+  </Prose>
+  <StatusEffectGrid entries={buffs} tone="buff" />
+</Section>
+
+<Section of="debuffs">
+  <Prose>
+
+Debuffs the undead and hazards put on humans, plus the Blood Sigil's insanity
+effects.
+
+  </Prose>
+  <StatusEffectGrid entries={debuffs} tone="debuff" />
+</Section>

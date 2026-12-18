@@ -22,11 +22,11 @@ export const zombieRoleInfo: readonly ZombieRoleInfo[] = [
   },
   {
     key: "bosses",
-    lede: "These ones arent your normal cut of the mill zombies. These ones are dangerous, dont fall easily, and are your worst nightmares. Their abilities can empower themselves or the undead. The demibosses open the tier; what follows them does not need the help.",
+    lede: "These ones arent your normal cut of the mill zombies. These ones are dangerous, dont fall easily, and are your worst nightmares. Their abilities can empower themselves or the undead. Demibosses are miniature variants.",
   },
   {
     key: "others",
-    lede: "One archetype sits outside the roster. It is never queued and the class menu never lists it: die during the intermission and you spend the wait as a bird, then stand back up as the type you queued when the next wave starts.",
+    lede: "These ones are either versatile, misfits of the cast, or serve a highly specific purpose.",
   },
 ];
 
@@ -80,8 +80,6 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
     mechanics: [
       { label: "LMB", value: "Claws" },
       { label: "Shift", value: "Sprint" },
-      { label: "Spawns", value: "Where you fell" },
-      { label: "Next spawn", value: "Plain Zombie" },
     ],
     description:
       "A freshly dead, converted human. They can sprint, but are really weak.",
@@ -263,7 +261,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "Pressure", value: "Bleed and poison resisted" },
     ],
     description:
-      "Bones and whatever is still holding them together. Bleed and poison find nothing in it to work with, so the damage that carries other types does not carry here. Its claws go for the legs, and a human who takes them leaves the fight slowly, which is usually the same as not leaving it.",
+      "Like out of a fiction, this bony one is animated and alive. We dont know how, but its speculated that its driven by Chaos energies acting like muscles.",
     wip: false,
   },
   {
@@ -285,7 +283,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "Leg hits", value: "Hinder" },
     ],
     description:
-      "A bloated, headcrab-ridden tank with strength it should not have. It takes more than anything else in the roster and it throws that weight at the barricade rather than at the people behind it, because a wall that comes down lets the whole wave in. Everything it lands keeps hurting after it has moved on.",
+      "A bloated, headcrab-ridden tank that was injected with so much of its poison, that it concentrates in and around them, getting any of it on you is toxic.",
     wip: false,
   },
   {
@@ -305,7 +303,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "Leg hits", value: "Hinder" },
     ],
     description:
-      "A brute that stands still right up until it does not. The pounce covers ground faster than its build suggests, it swings at the frame rather than the survivor behind it, and everything it touches comes away soft enough for the rest of the wave to finish.",
+      "A unique type that really like charging and hitting things at full speed. It seems the soldiers they once were are also hard-headed.",
     wip: false,
   },
   {
@@ -343,7 +341,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "Consecutive hits", value: "Harder each time" },
     ],
     description:
-      "A somewhat similar but weaker version of the Nightmare.\nStronger than the everyday zombie in almost every way, the Darkmare is a force to be reckoned with.\nOne swipe of its claws is enough to put down almost any person.",
+      "A somewhat similar but weaker version of the Nightmare, still dangerous in its own right.",
     wip: false,
   },
   {
@@ -362,7 +360,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "R", value: "Enrage" },
     ],
     description:
-      "A cleaver wider than most doorways, and a body that never stops coming. Every cut it lands feeds it and every cut builds its rage, so a long fight with it goes worse than a short one. Anyone who runs gets a knife, and when it screams, everything nearby starts swinging faster too.",
+      "A vengeful one that gets hungry for bloodlust and for eating your friends. It swings and runs fast. Watch out as this one will ambush you quickly if you dont check your corners.",
     wip: false,
   },
   {
@@ -380,7 +378,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "Against props", value: "Bonus damage" },
     ],
     description:
-      "The thing that hides in the closet and drags you out of bed. Its arms stretch, which makes it almost impossible to outrun and very good at pulling a barricade apart from a distance it has no business reaching. Unlike the rest of the undead, it hits smaller props harder, so the wall you are standing behind is the first thing it takes away.",
+      "This abomination of arms are slender, strong and extremely long. It can reach a long ways away, sitting in cover while it whittles down your defences.",
     wip: false,
   },
   {
@@ -401,7 +399,7 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "Consecutive hits", value: "Harder each time" },
     ],
     description:
-      "A rare mutation that stopped being a zombie and became a shape. It moves faster than the wave it arrives with, one swipe of its claws puts almost anyone down, and the more it lands on the same body the harder the next one hits. Whatever it touches comes away blind, so the last thing a survivor usually sees is the outline of it.",
+      "A rare mutation that stopped being a zombie and became a shape. It can move fast, hit hard, blind and has quite a bit of HP to match.",
     wip: false,
   },
   {
@@ -418,10 +416,9 @@ export const zombieArchetypes: readonly ZombieArchetype[] = [
       { label: "LMB", value: "Peck" },
       { label: "RMB", value: "Caw" },
       { label: "Flight", value: "Space, Ctrl" },
-      { label: "Available", value: "Intermission only" },
     ],
     description:
-      "What you get when the round has not started yet. A beak, no ragdoll to leave behind, and nothing to do but be a nuisance between rounds, pecking at sigils and scraps. When the wave begins it stands back up as whatever you queued, or a plain Zombie if you queued nothing.",
+      "In the calm annoying caws and flutters surround you, warning you of the impending doom.",
     wip: false,
   },
 ];

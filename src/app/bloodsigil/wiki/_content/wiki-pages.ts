@@ -21,6 +21,10 @@ import MapMaking, {
   headings as mapMakingHeadings,
   page as mapMakingPage,
 } from "@/app/bloodsigil/wiki/_content/pages/map-making.mdx";
+import StatusEffects, {
+  headings as statusEffectsHeadings,
+  page as statusEffectsPage,
+} from "@/app/bloodsigil/wiki/_content/pages/status-effects.mdx";
 import Weapons, {
   headings as weaponsHeadings,
   page as weaponsPage,
@@ -111,6 +115,14 @@ export const wikiPages: WikiPageEntry[] = [
   toEntry(
     { page: weaponsPage, headings: weaponsHeadings, Content: Weapons },
     "weapons.mdx",
+  ),
+  toEntry(
+    {
+      page: statusEffectsPage,
+      headings: statusEffectsHeadings,
+      Content: StatusEffects,
+    },
+    "status-effects.mdx",
   ),
   toEntry(
     {

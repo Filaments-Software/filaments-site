@@ -293,7 +293,7 @@ export default function AboutPage() {
                   name: "Becriv",
                   role: "Mapper / Level Designer",
                   image: "/images/team-11.png",
-                  bio: "'I goon to Javascript'",
+                  bio: "'idk what to put here'",
                   roundedAvatar: true,
                   avatarScale: 1,
                 },
